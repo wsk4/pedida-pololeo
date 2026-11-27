@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E0F2FE" />
+  <title>¿Puedo ser tu pololo? 💙</title>
+
+  <!-- Tipografía: Fredoka (títulos tiernos) + Quicksand (botones y mensajes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════ FONDO ANIMADO (Canvas) ══════════════════════ -->
+  <canvas id="fondo" aria-hidden="true"></canvas>
+
+  <!-- ══════════════════════ ESCENARIO CENTRAL ══════════════════════ -->
+  <main class="escenario">
+    <section class="nube-zona">
+
+      <!-- Envoltura que hace flotar la nube (transform aislado) -->
+      <div class="flotar">
+        <div class="nube" id="nube">
+
+          <!-- Silueta esponjosa multicapa: cuerpo + burbujas -->
+          <div class="nube__forma" aria-hidden="true">
+            <span class="cuerpo"></span>
+            <span class="burbuja b1"></span>
+            <span class="burbuja b2"></span>
+            <span class="burbuja b3"></span>
+            <span class="burbuja b4"></span>
+            <span class="burbuja b5"></span>
+            <span class="burbuja b6"></span>
+            <span class="burbuja b7"></span>
+            <span class="burbuja b8"></span>
+            <span class="burbuja b9"></span>
+          </div>
+
+          <!-- Contenido dentro de la nube (los dos estados se apilan en grid) -->
+          <div class="nube__contenido">
+
+            <!-- ··· Estado 1: la pregunta ··· -->
+            <div class="panel panel--pregunta activa" id="panelPregunta">
+              <h1 class="titulo">
+                ¿Puedo ser tu <span class="titulo__resalte">pololo</span>?
+              </h1>
+
+              <!-- Separador decorativo: orejitas + huellita -->
+              <div class="separador" aria-hidden="true">
+                <svg class="separador__oreja" viewBox="0 0 24 24">
+                  <path d="M4 20 L12 5 L20 20 Z" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+                </svg>
+                <svg class="separador__huella" viewBox="0 0 32 32">
+                  <ellipse cx="16" cy="21.5" rx="8" ry="6.4" />
+                  <circle cx="7.5" cy="13.5" r="3.1" />
+                  <circle cx="13" cy="9" r="3.3" />
+                  <circle cx="19.4" cy="9" r="3.3" />
+                  <circle cx="24.8" cy="13.5" r="3.1" />
+                </svg>
+                <svg class="separador__oreja separador__oreja--der" viewBox="0 0 24 24">
+                  <path d="M4 20 L12 5 L20 20 Z" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <p class="mensaje">Tengo lirios, girasoles y un montón de cariño pa' ti 🌻💙</p>
+
+              <!-- Botones: el "Sí" crece cada vez que presionan el "No" -->
+              <div class="botones">
+                <button class="btn btn--si" id="btnSi" type="button">Sí 💙</button>
+                <button class="btn btn--no" id="btnNo" type="button">No</button>
+              </div>
+            </div>
+
+            <!-- ··· Estado 2: celebración ··· -->
+            <div class="panel panel--feliz" id="panelFeliz">
+              <h2 class="feliz__titulo">¡Sabía que dirías que sí! 💙✨</h2>
+              <p class="feliz__sub">
+                Hoy empieza la etapa más linda de todas: <strong>juntos</strong>.
+                Que no falte un girasol, un lirio ni una siesta con los gatitos. 🌻🌸🐾
+              </p>
+              <p class="feliz__nota">Hello Kitty lo celebró con purpurina 🎀</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════ Adornos alrededor de la nube ══════════════ -->
+
+      <!-- Hello Kitty asomada en el borde superior -->
+      <img class="adorno hk" src="./hellokittyazul.webp" alt="Hello Kitty asomándose sobre la nube" />
+
+      <!-- Ramo de lirios en medallón circular (fondo blanco desaparece con multiply) -->
+      <figure class="adorno medallon">
+        <img src="./lirio.webp" alt="Ramo de lirios blancos" />
+      </figure>
+
+      <!-- Girasol en tarjeta Polaroid inclinada -->
+      <figure class="adorno polaroid">
+        <img src="./Girasol.webp" alt="Girasol en primer plano" />
+        <figcaption>pa' ti 🌻</figcaption>
+      </figure>
+
+      <!-- Gatitos minimalistas en las esquinas inferiores -->
+      <svg class="gatito gatito--izq" viewBox="0 0 140 82" aria-hidden="true">
+        <g stroke="#0284C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 68 C8 42 40 26 70 30 C100 34 120 46 124 68 Z" fill="#fff" />
+          <circle cx="48" cy="48" r="18" fill="#fff" />
+          <path d="M34 36 L31 21 L46 30" fill="#fff" />
+          <path d="M62 36 L67 21 L52 28" fill="#fff" />
+          <path d="M40 48 q4 4 8 0" fill="none" />
+          <path d="M54 48 q4 4 8 0" fill="none" />
+          <path d="M47 55 q3.5 3 7 0" fill="none" />
+          <path d="M124 68 c16 -3 16 -20 3 -22" fill="none" />
+          <path d="M30 54 H19" fill="none" />
+          <path d="M66 54 H77" fill="none" />
+        </g>
+      </svg>
+
+      <svg class="gatito gatito--der" viewBox="0 0 124 96" aria-hidden="true">
+        <g stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="62" cy="54" r="26" fill="#fff" />
+          <path d="M40 44 L35 18 L57 32" fill="#fff" />
+          <path d="M84 44 L90 18 L68 31" fill="#fff" />
+          <ellipse cx="43" cy="86" rx="11" ry="7.5" fill="#fff" />
+          <ellipse cx="82" cy="86" rx="11" ry="7.5" fill="#fff" />
+          <path d="M48 50 q5 -6 10 0" fill="none" />
+          <path d="M68 50 q5 -6 10 0" fill="none" />
+          <path d="M57 60 q5 4 10 0" fill="none" />
+          <path d="M36 60 H25" fill="none" />
+          <path d="M90 60 H101" fill="none" />
+        </g>
+      </svg>
+
+    </section>
+  </main>
+
+  <!-- ══════════════ Acciones discreta en la esquina (solo al celebrar) ══════════════ -->
+  <div class="acciones" id="acciones">
+    <button class="accion" id="btnConfeti" type="button">🐾 Más confeti</button>
+    <button class="accion accion--suave" id="btnReiniciar" type="button">↺ Reiniciar</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
